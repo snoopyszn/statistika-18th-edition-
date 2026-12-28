@@ -1,0 +1,415 @@
+```html
+<!--
+  STATISTIKA — 18th Edition: Folk Culture of North-East India
+  © 2026 Department of Statistics, Gargaon College (Autonomous). Content rights remain with the respective authors.
+  Website designed & developed by Aditya Shah.
+  Editors: Aditya Shah and Shivam Newar
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Aditya Shah" />
+  <meta name="creator" content="Aditya Shah (Digital Edition & Web Development)" />
+  <meta name="copyright" content="© 2026 Department of Statistics, Gargaon College (Autonomous)" />
+  <title>STATISTIKA 18th Edition — Folk Culture of North-East India</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Noto Serif Bengali (Assamese), Noto Sans Devanagari (Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF7F2',
+            parchmentDark: '#F2ECE1',
+            crimson: '#9E1B24',
+            crimsonDark: '#7C141B',
+            forest: '#1F4D3A',
+            forestDark: '#16382A',
+            gold: '#C8963E',
+            charcoal: '#1E1E1E',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            assamese: ['"Noto Serif Bengali"', 'serif'],
+            hindi: ['"Noto Sans Devanagari"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Assamese Gamosa-inspired decorative woven motif strip */
+    .gamosa-strip {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #9E1B24 0px,
+        #9E1B24 12px,
+        #FAF7F2 12px,
+        #FAF7F2 16px,
+        #C8963E 16px,
+        #C8963E 20px,
+        #FAF7F2 20px,
+        #FAF7F2 24px
+      );
+    }
+
+    /* Hide scrollbar for horizontal pill navigation */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth modal animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.22s ease-out forwards;
+    }
+
+    /* =========================================================================
+       SUBTLE DIM FOLK INSTRUMENT BACKGROUND WATERMARKS
+       Strictly non-overlapping, feathered edges, silent failure if absent
+    ========================================================================== */
+    .bg-watermark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-watermark {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+      /* Soft radial feathering so no rectangular edge ever appears */
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 38%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+    }
+
+    .bg-watermark-light {
+      opacity: 0.11;
+      mix-blend-mode: multiply;
+      filter: sepia(0.32) saturate(0.65) contrast(1.04);
+    }
+
+    .bg-watermark-dark {
+      opacity: 0.085;
+      mix-blend-mode: screen;
+      filter: grayscale(0.4) sepia(0.35) brightness(1.15);
+    }
+
+    /* Specific clean crops for images with outer borders or dimension arrows */
+    .wm-crop-pepa {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 48%;
+      transform: scale(1.42);
+      clip-path: inset(12% 10% 14% 10%);
+    }
+
+    .wm-crop-pena {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% 43%;
+      transform: scale(1.38);
+      clip-path: inset(6% 24% 16% 10%);
+    }
+
+    .wm-crop-kettledrum {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.12);
+    }
+
+    .wm-mask-kettledrum {
+      /* Extra-soft circular fade to melt away the dark studio background */
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 28%, rgba(0, 0, 0, 0.45) 54%, transparent 78%);
+      mask-image: radial-gradient(circle at 50% 50%, #000 28%, rgba(0, 0, 0, 0.45) 54%, transparent 78%);
+      opacity: 0.12;
+      mix-blend-mode: multiply;
+      filter: sepia(0.35) saturate(0.55) contrast(1.05);
+    }
+
+    .wm-img-clean {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Centered North-East India topographic map watermark behind the Hero title */
+    .hero-map-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      width: min(85%, 680px);
+      max-height: 92%;
+      object-fit: contain;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+      mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Ensure all foreground section content stays cleanly above watermarks */
+    .section-foreground {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="bg-parchment text-charcoal font-sans antialiased selection:bg-crimson/15 selection:text-crimson min-h-screen flex flex-col">
+
+  <!-- Top Gamosa Accent Strip -->
+  <div class="h-2 w-full gamosa-strip"></div>
+
+  <!-- Hero Masthead with North-East India Map centerpiece & outer-corner instrument watermarks -->
+  <header class="relative overflow-hidden bg-gradient-to-b from-[#FFFDF9] to-parchment border-b border-gold/25">
+    <!-- Decorative Background Watermark Layer -->
+    <div class="bg-watermark-layer" aria-hidden="true">
+      <!-- Centered North-East India 3D Topographic Map Watermark -->
+      <img src="map.png" alt="" aria-hidden="true" class="hero-map-watermark" onerror="this.style.display='none'" />
+      <!-- Pepa (33302.jpg) tucked into outer top-left corner -->
+      <div class="bg-watermark bg-watermark-light -top-6 -left-8 sm:-left-6 md:left-2 w-36 h-44 sm:w-52 sm:h-64 md:w-64 md:h-72 -rotate-12">
+        <img src="33302.jpg" alt="" class="wm-crop-pepa" onerror="this.style.display='none'" />
+      </div>
+      <!-- Ceremonial Brass Horn (33306.jpg) gently angled in outer bottom-right corner -->
+      <div class="bg-watermark bg-watermark-light -bottom-6 -right-10 sm:-right-6 md:right-2 w-44 h-36 sm:w-64 sm:h-48 md:w-80 md:h-56 rotate-6">
+        <img src="33306.jpg" alt="" class="wm-img-clean" onerror="this.style.display='none'" />
+      </div>
+    </div>
+
+    <div class="section-foreground max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-7 sm:pt-12 sm:pb-10">
+      <div class="flex flex-col items-center text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-crimson/10 text-crimson border border-crimson/20 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+          Annual Digital Wall Magazine • 18th Edition
+        </span>
+
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-charcoal">
+          STATISTIKA
+        </h1>
+
+        <p class="mt-2.5 font-display italic text-xl sm:text-2xl text-crimson font-semibold">
+          “Folk Culture of North-East India”
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-charcoal/75 font-medium">
+          <span class="text-forest font-semibold">Department of Statistics</span>
+          <span class="text-gold">•</span>
+          <span>Gargaon College (Autonomous)</span>
+        </div>
+
+        <div class="mt-3 text-xs sm:text-sm text-charcoal/65">
+          Edited by <span class="font-semibold text-charcoal">Aditya Shah</span> and <span class="font-semibold text-charcoal">Shivam Newar</span>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-6 flex flex-wrap justify-center gap-2 sm:gap-3 text-xs font-medium">
+          <span class="px-3 py-1.5 rounded-full bg-white/95 border border-gold/30 shadow-sm text-charcoal/80">8 Folk Culture Articles</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/95 border border-gold/30 shadow-sm text-charcoal/80">Poems, Stories &amp; Reviews</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/95 border border-gold/30 shadow-sm text-charcoal/80">18 Riddles &amp; 12 Quiz Qs</span>
+          <span class="px-3 py-1.5 rounded-full bg-white/95 border border-gold/30 shadow-sm text-charcoal/80">Assamese • Hindi • English</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation, Search & Language Filter -->
+  <nav class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+      <!-- Category Tabs (Horizontally scrollable on mobile) -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Magazine Sections">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Search & Language Filter Row -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-charcoal/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search by title, author, tribe, or keyword..."
+            class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-white border border-gold/30 focus:outline-none focus:ring-2 focus:ring-crimson/30 focus:border-crimson transition"
+          />
+        </div>
+
+        <!-- Language Filter Pills -->
+        <div id="languagePills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main id="mainContent" class="flex-1 w-full py-6 sm:py-8 space-y-6">
+    <!-- Dynamically rendered by JavaScript -->
+  </main>
+
+  <!-- Footer with subtle dimmed Bamboo Flute (33313.jpg) corner accent -->
+  <footer class="relative overflow-hidden mt-auto bg-forest text-parchment/90 border-t-4 border-gold">
+    <div class="bg-watermark-layer" aria-hidden="true">
+      <div class="bg-watermark bg-watermark-dark -bottom-8 -right-8 w-48 h-32 sm:w-64 sm:h-40 -rotate-12">
+        <img src="33313.jpg" alt="" class="wm-img-clean" onerror="this.style.display='none'" />
+      </div>
+    </div>
+
+    <div class="section-foreground max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div>
+          <p class="font-display text-xl font-bold text-white">STATISTIKA — 18th Edition</p>
+          <p class="text-xs sm:text-sm text-parchment/75 mt-1">
+            Department of Statistics, Gargaon College (Autonomous) • Theme: Folk Culture of North-East India
+          </p>
+        </div>
+        <div class="text-xs sm:text-sm text-parchment/80">
+          <p class="font-semibold text-white">Editors: Aditya Shah and Shivam Newar</p>
+        </div>
+      </div>
+
+      <div class="border-t border-parchment/15 pt-5 flex flex-col items-center text-center gap-2">
+        <p class="text-xs sm:text-sm font-semibold text-white tracking-wide">
+          © 2026 Department of Statistics, Gargaon College (Autonomous). Content rights remain with the respective authors.
+        </p>
+        <p class="text-xs sm:text-sm text-parchment/85">
+          Website designed &amp; developed by <span class="font-semibold text-gold">Aditya Shah</span>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen / Modal Reader -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="fixed inset-0 bg-charcoal/70 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal Sheet -->
+    <div class="fixed inset-0 flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 pointer-events-none">
+      <div class="pointer-events-auto animate-fade-up bg-parchment w-full max-w-3xl max-h-[94vh] sm:max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-gold/30 flex flex-col overflow-hidden">
+        <!-- Modal Top Bar -->
+        <div class="flex items-center justify-between gap-3 px-5 py-3.5 bg-white border-b border-gold/20 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="modalCategoryBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-crimson/10 text-crimson truncate"></span>
+            <span id="modalLangBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-forest/10 text-forest shrink-0"></span>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <!-- Font Size Controls -->
+            <button id="fontDecBtn" type="button" title="Decrease font size" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-parchmentDark hover:bg-gold/20 text-charcoal transition">
+              A-
+            </button>
+            <button id="fontIncBtn" type="button" title="Increase font size" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-parchmentDark hover:bg-gold/20 text-charcoal transition">
+              A+
+            </button>
+            <button id="closeModalBtn" type="button" aria-label="Close reader" class="ml-1 p-2 rounded-xl bg-parchmentDark hover:bg-crimson hover:text-white text-charcoal transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Scrollable Body -->
+        <div id="modalScrollBody" class="overflow-y-auto px-5 sm:px-8 py-6 space-y-5 flex-1">
+          <div>
+            <h2 id="modalTitle" class="text-2xl sm:text-3xl font-bold text-charcoal leading-snug"></h2>
+            <p id="modalAuthor" class="mt-1.5 text-sm font-medium text-crimson"></p>
+          </div>
+
+          <!-- Highlighted English Quick Overview Box -->
+          <div class="rounded-2xl bg-forest/5 border border-forest/20 p-4">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest mb-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+              </svg>
+              Quick Overview
+            </div>
+            <p id="modalSummary" class="text-sm text-charcoal/85 leading-relaxed"></p>
+          </div>
+
+          <!-- Full Original Text -->
+          <article id="modalContent" class="text-charcoal/90 leading-relaxed space-y-4 pb-4"></article>
+        </div>
+
+        <!-- Modal Footer: Next / Previous Navigation -->
+        <div class="flex items-center justify-between gap-3 px-5 py-3.5 bg-white border-t border-gold/20 shrink-0">
+          <button id="prevPieceBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-parchmentDark hover:bg-gold/25 text-charcoal disabled:opacity-40 disabled:pointer-events-none transition">
+            <span>←</span> Previous
+          </button>
+          <span id="modalCounter" class="text-xs font-medium text-charcoal/55"></span>
+          <button id="nextPieceBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-crimson hover:bg-crimsonDark text-white disabled:opacity-40 disabled:pointer-events-none transition">
+            Next <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAGAZINE CONTENT & APPLICATION SCRIPT
+  ========================================================================== -->
+  <script>
+    const MAGAZINE_DATA = {
+      /* 1. EDITORIAL BOARD (সম্পাদনা সমিতি) */
+      editorialBoard: [
+        { role: "Chief Advisor (মুখ্য উপদেষ্টা)", members: "ড° বৰ্ণালী দত্ত (Dr. Bornali Dutta)" },
+        { role: "Advisors (উপদেষ্টা)", members: "গৌৰৱ জৈন (Gourab Jain), পাৰ্থ প্ৰতীম কছাৰী (Partha Pratim Kachari)" },
+        { role: "Editors (সম্পাদক)", members: "আদিত্য শ্বাহ আৰু শিৱম নেওৱাৰ (Aditya Shah and Shivam Newar)" },
+        { role: "Assamese Handwriting (হস্তলিখন - অসমীয়া)", members: "জ্যোতিষ্ঞা গগৈ (Jyotishna Gogoi), ৰিচি সিংহ (Rishi Singh), চিৰাগ হাতীমূৰীয়া (Sirag Hatimuria)" },
+        { role: "English Handwriting (হস্তলিখন - ইংৰাজী)", members: "আদিত্য শ্বাহ (Aditya Shah)" },
+        { role: "Hindi Handwriting (হস্তলিখন - হিন্দী)", members: "আদিত্য শ্বাহ (Aditya Shah), ৰিশৱ ৰাজন দেহিংগীয়া (Rishov Rajan Dehingia)" },
+        { role: "Illustrations (অলংকৰণ)", members: "ৰিচি সিংহ (Rishi Singh), শিৱম নেওৱাৰ (Shivam Newar), জ্যোতিষ্ঞা গগৈ (Jyotishna Gogoi)" },
+        { role: "Cover Design (বেটুপাত আৰ্হি)", members: "জ্যোতিষ্ঞা গগৈ (Jyotishna Gogoi)" },
+        { role: "Digital Edition & Web Development", members: "Aditya Shah — Website Creator, Designer & Developer" }
+      ],
+
+      /* 2. LONG-FORM PIECES (Editorial, Articles, Poems & Stories, Reviews & Travel) */
+      pieces: [
+        /* --- EDITORIAL --- */
+        {
+          id: "editorial-1",
+          category: "editorial",
+          categoryLabel: "Editorial • সম্পাদকীয়",
+          language: "Assamese",
+          title: "শিপাৰ সন্ধানঃ লোক-ঐতিহ্য আৰু সমন্বয়ৰ সুৰ",
+          author: "আদিত্য শ্বাহ (প্ৰথম ষান্মাসিক) আৰু শিৱম নেওৱাৰ (প্ৰথম ষান্মাসিক)",
+          summary: "Reflects on folk culture as the living roots of a community, celebrating the cultural harmony of Northeast India—from Assam's Bihu and Majuli's masks to Mizoram's Cheraw, Nagaland's Hornbill, Manipur's Raas, Meghalaya's Wangala, and Arunachal's Losar—while urging youth to preserve heritage amidst modernization.",
+          isPoem: false,
+          content: [
+            "“শিপা পাহৰা গছ বতাহত হেৰাই যায়, শিপা পাহৰা জাতি ইতিহাসত হেৰাই যায়।”",
+            "লোক-সংস্কৃতিয়েই এটা জাতিৰ শিপা। এই শিপাৰ পৰাই জন্ম হয় ভাষা, গীত, নৃত্য, বিশ্বাস, শিল্প আৰু জীৱন-দৰ্শন। উত্তৰ-পূব ভাৰত হৈছে প্ৰকৃতিৰ অপৰূপ সৌন্দৰ্য, ভূ-তাত্ত্বিক বৈচিত্ৰ্য আৰু সহস্ৰ বছৰীয়া সাংস্কৃতিক সমন্বয়ৰ এক জীৱন্ত সংগমস্থল। এই অঞ্চলটোৰ প্ৰতিটো জনগোষ্ঠী, ভাষা আৰু সমাজৰেই আছে নিজস্ব ঐতিহ্য, মৌখিক সাহিত্য, লোক-বিশ্বাস, গীত-মাত, কলা-সংস্কৃতি আৰু কৃষিভিত্তিক উৎসৱ। আমাৰ এই প্ৰাচীৰ পত্ৰিকাখনৰ জৰিয়তে উত্তৰ-পূব ভাৰতৰ সেই সমৃদ্ধ লোক-সংস্কৃতিৰ শিপাৰ স
